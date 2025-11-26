@@ -1,13 +1,9 @@
 import { TrackDetails } from "./TrackDetails";
 import { TracksList } from "./TracksList";
-import { useState } from "react";
+import { useTrackSelection } from "../bll/useTrackSelection";
 
 export function MainPage() {
-  const [trackId, setTrackId] = useState(null);
-
-  const handleTrackSelect = (id) => {
-    setTrackId(id);
-  };
+  const { trackId, handleTrackSelect } = useTrackSelection();
 
   return (
     <div>

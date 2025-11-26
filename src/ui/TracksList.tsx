@@ -1,20 +1,18 @@
-import { useEffect, useState } from "react";
 import { TrackItem } from "./TrackItem";
+import { useTracks } from "../bll/useTracks";
+import styles from "./TracksList.module.css";
 
-export function TracksList({ selectedTrackId, onTrackSelect }) {
-  const [tracks, setTracks] = useState(null);
+type Props = {
+  selectedTrackId: string | null;
+  onTrackSelect: (trackId: string | null) => void;
+};
 
-  useEffect(() => {
-    fetch("https://musicfun.it-incubator.app/api/1.0/playlists/tracks", {
-      headers: {
-        "api-key": "fc236a71-a8d3-4764-970a-f09dc0718018",
-      },
-    })
-      .then((response) => response.json())
-      .then((json) => {
-        setTracks(json.data);
-      });
-  }, []);
+export function TracksList({ selectedTrackId, onTrackSelect }: Props) {
+  const { tracks, error } = useTracks();
+
+  if (error) {
+    return <div>Error: {error}</div>;
+  }
 
   if (!tracks) {
     return <div>Loading...</div>;
@@ -28,14 +26,14 @@ export function TracksList({ selectedTrackId, onTrackSelect }) {
     onTrackSelect?.(null);
   };
 
-  const handleClick = (trackId) => {
+  const handleClick = (trackId: string) => {
     onTrackSelect?.(trackId);
   };
 
   return (
     <div>
       <button onClick={handleResetClick}>Reset</button>
-      <ul>
+      <ul className={styles.tracks}>
         {tracks.map((track) => {
           return (
             <TrackItem
